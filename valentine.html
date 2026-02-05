@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>wuv wuv</title>
+<style>
+* { box-sizing: border-box; margin:0; padding:0; }
+
+body {
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #ff758c, #ff7eb3);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* ENVELOPE */
+.envelope {
+  width: 260px;
+  height: 180px;
+  background: #ff4d6d;
+  position: relative;
+  border-radius: 10px;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.envelope::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  border-left: 130px solid transparent;
+  border-right: 130px solid transparent;
+  border-top: 90px solid #ff6f91;
+}
+
+.envelope span {
+  position: absolute;
+  bottom: 20px;
+  width: 100%;
+  text-align: center;
+  color: white;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+/* HIDDEN CLASS */
+.hidden { display: none; }
+
+/* CARD */
+.card {
+  background: rgba(255, 255, 255, 0.25);
+  padding: 30px;
+  border-radius: 20px;
+  text-align: center;
+  width: 320px;
+  color: white;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+  z-index: 10;
+}
+
+#valentineGif {
+  width: 250px; /* adjusted size */
+  height: auto;
+  margin-bottom: 20px;
+  border-radius: 15px;
+}
+
+h1 {
+  margin-bottom: 25px;
+}
+
+.buttonContainer {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 15px;
+  position: relative;
+}
+
+button {
+  padding: 12px 28px;
+  font-size: 16px;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+#yesBtn {
+  background-color: #ff4d6d;
+  color: white;
+}
+
+#noBtn {
+  background-color: white;
+  color: #ff4d6d;
+  position: relative;
+}
+
+#message {
+  display: none;
+  margin-top: 18px;
+  font-size: 15px;
+  background: white;       /* white background */
+  color: #333;             /* dark text for readability */
+  text-align: justify;     /* justified text */
+  padding: 15px 20px;
+  border-radius: 12px;
+  max-height: 250px;       /* scrollable if content is long */
+  overflow-y: auto;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  line-height: 1.6;
+}
+
+#wuv {
+  width: 180px;
+  height: 180px;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 12px; /* optional, remove if you want sharp square */
+}
+
+#wuv1 {
+  width: 180px;
+  height: 180px;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 12px;
+}
+
+#wuv2 {
+  width: 180px;
+  height: 180px;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 12px;
+}
+
+#wuv3 {
+  width: 180px;
+  height: 180px;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 12px;
+}
+
+#wuv4 {
+  width: 180px;
+  height: 180px;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 12px;
+}
+
+#wuv5 {
+  width: 180px;
+  height: 180px;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 12px;
+}
+
+#wuv6 {
+  width: 180px;
+  height: 180px;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 12px;
+}
+
+#wuv7 {
+  width: 180px;
+  height: 180px;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 12px;
+}
+
+#wuv8 {
+  width: 180px;
+  height: 180px;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 12px;
+}
+
+#wuv9 {
+  width: 180px;
+  height: 180px;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 12px;
+}
+
+#wuv10 {
+  width: 180px;
+  height: 180px;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 12px;
+}
+
+#wuv11 {
+  width: 180px;
+  height: 180px;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 12px;
+}
+
+#wuv12 {
+  width: 180px;
+  height: 180px;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 12px;
+}
+
+#wuv13 {
+  width: 180px;
+  height: 180px;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 12px;
+}
+
+#wuv14 {
+  width: 180px;
+  height: 180px;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 12px;
+}
+
+#wuv15 {
+  width: 180px;
+  height: 180px;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 12px;
+}
+/* Floating hearts */
+.heart {
+  position: absolute;
+  bottom: -20px;
+  font-size: 20px;
+  animation: floatUp 6s linear infinite;
+}
+
+@keyframes floatUp {
+  from { transform: translateY(0); opacity: 1; }
+  to { transform: translateY(-110vh); opacity: 0; }
+}
+
+/* Confetti */
+.confetti {
+  position: absolute;
+  width: 8px;
+  height: 14px;
+  top: -20px;
+  animation: fall 3s linear infinite;
+}
+
+@keyframes fall {
+  to { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+}
+
+/* Slight floating animation for pictures */
+#message img {
+  animation: floatPic 4s ease-in-out infinite;
+}
+
+/* Small variation so they don't move exactly the same */
+#message img:nth-child(even) {
+  animation-duration: 5s;
+}
+
+#message img:nth-child(3n) {
+  animation-duration: 6s;
+}
+
+@keyframes floatPic {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+</style>
+</head>
+<body>
+
+<!-- Background Music -->
+<audio id="bgMusic" loop autoplay>
+  <source src="Taylor Swift - Sweet Nothing (Instrumental).mp3" type="audio/mpeg">
+</audio>
+
+<!-- ENVELOPE -->
+<div id="envelope" class="envelope">
+  <span>OPEN MO WUV 💌</span>
+</div>
+
+<!-- CARD -->
+<div class="card hidden">
+    <img id="valentineGif" src="https://c.tenor.com/0XRsTAxjMwwAAAAC/tenor.gif" alt="Valentine GIF">
+  <h1>Will you be my Valentine? 💖</h1>
+
+  <div class="buttonContainer">
+    <button id="yesBtn">Yes 😍</button>
+    <button id="noBtn">No 😅</button>
+  </div>
+
+<div id="message">
+  <img id="wuv" src="wuv.jpg">
+  <img id="wuv1" src="wuv1.jpg">
+  <img id="wuv2" src="wuv2.jpg">
+  <img id="wuv3" src="wuv3.jpg">
+  <img id="wuv4" src="wuv4.jpg">
+  <img id="wuv5" src="wuv5.jpg">
+  <img id="wuv6" src="wuv6.jpg">
+  <img id="wuv7" src="wuv7.jpg">
+  <img id="wuv8" src="wuv8.jpg">
+  <img id="wuv9" src="wuv9.jpg">
+  <img id="wuv10" src="wuv10.jpg">
+  <img id="wuv11" src="wuv11.jpg">
+  <img id="wuv12" src="wuv12.jpg">
+  <img id="wuv13" src="wuv13.jpg">
+  <img id="wuv14" src="wuv14.jpg">
+  <img id="wuv15" src="wuv15.jpg">
+
+  <p>Yayy ! I love you so much💕</p>
+  <p>Happy motmot wuv wuv ko!🌹</p>
+  <p>Mwaaaaaaaaaaaaaaaaaa😘</p>
+  <p>Am this second sem hits diff kasi sobrang bigat satin, daming school works, stressed, pagod, homesick ikaw, minsan hindi
+    tayo nakakapagusap ng maayos at may tampuhan. I'm sorry rin po natutulugan kita kasi sobrang pagod buong araw at kulang sa
+    sleep, tsaka hindi kita nasusuyo, huhu nahihiya ako magbaby talk sa dorm HAHAHA pero babu love na love kita so much 'no?
+    Always remember that ha. Happy motmot wuv wuv kooooo, we've been this far, that shows how much we love and care for each other,
+    wuv wuv you are more than enough for me. Don't ever think that anyone can do more than you because that's enough for me, Your time,
+    attention, love, care, and everything, I appreciate all of it and I'm so happy to be with you and be my wife someday, remember the
+    times that we talked about weddings? you're so cuteee, hehehe and napapaisip na rin tuloy ako ng mga susuotin dun at kung saan, 
+    magkano iipunin, billions or more than that kasi syempre gusto natin bonggang kasal HAHAHAHA, we also plan for our future,
+    maging happy family, financially stabled, maging RN, IT professional, Doctor, and more to achieve, mapasyal family natin sa fancy restaurant
+    and ibang bansa. Babu thank you so much dahil nandiyan ka palagi for always supporting, loving, and helping me throught the times na may 
+    problems tayo. Always remember nandito lang ako palagi rin sa tabi mo at walang sawang pagsuporta sayo no matter what, I'm your biggest fan.
+    Hindi kita pababayaan, hindi kita iiwan dahil love na love na love kita super!! Wish ko sana kung paano kita makita ganon ka rin sa sarili mo because you're the most beautiful girl sa whole universe,
+    and yeah more lesson to learn sa mga dadaan na taon. Wuv I love you so much, always take care of yourself, lagi ikaw magsabi sakin kung hindi ikaw okay,
+    sana red days na rin huhuhuhu. I'm so grateful to have you in life wuv, napakaswerte kong kumag HAHAHAH. Happy motmot, Mwaaaaaaaaaaaaaaaaa! Good luck po sa mga upcoming duties<3 my future RN.
+  </p>
+</div>
+
+
+  </div>
+</div>
+
+<script>
+const envelope = document.getElementById("envelope");
+const card = document.querySelector(".card");
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const message = document.getElementById("message");
+const music = document.getElementById("bgMusic");
+
+// OPEN ENVELOPE -> SHOW CARD
+envelope.addEventListener("click", () => {
+  envelope.classList.add("hidden");
+  card.classList.remove("hidden");
+});
+
+// Move "No" button
+noBtn.addEventListener("mouseover", () => {
+  const x = Math.random() * 600 - 400; 
+  const y = Math.random() * 200 - 100;
+  noBtn.style.transform = `translate(${x}px, ${y}px)`;
+});
+
+// YES button action
+yesBtn.addEventListener("click", () => {
+  // Hide question and buttons
+  document.querySelector("h1").style.display = "none"; // hides "Will you be my Valentine?"
+  yesBtn.style.display = "none"; // hides YES button
+  noBtn.style.display = "none";  // hides NO button
+  
+  // Show message
+  message.style.display = "block";
+
+  // Play music and start confetti
+  music.play();
+  startConfetti();
+});
+
+
+// Floating hearts
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "💖";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = Math.random() * 20 + 15 + "px";
+  heart.style.animationDuration = Math.random() * 3 + 4 + "s";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 7000);
+}
+setInterval(createHeart, 400);
+
+// Confetti generator
+function startConfetti() {
+  setInterval(() => {
+    const confetti = document.createElement("div");
+    confetti.className = "confetti";
+    const colors = ["#ff4d6d", "#ffd166", "#06d6a0", "#4dabf7", "#ffffff"];
+    confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+    confetti.style.left = Math.random() * 100 + "vw";
+    confetti.style.animationDuration = Math.random() * 2 + 2 + "s";
+    document.body.appendChild(confetti);
+    setTimeout(() => confetti.remove(), 4000);
+  }, 150);
+}
+</script>
+
+</body>
+</html>
